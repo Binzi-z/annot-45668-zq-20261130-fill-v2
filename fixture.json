@@ -1,0 +1,49 @@
+{
+  "title": "低权限运行说明的符号化最小能力核验",
+  "cases": [
+    {
+      "id": "reference",
+      "input": {
+        "tracks": [
+          [
+            "open",
+            "x"
+          ],
+          [
+            "use",
+            "x"
+          ]
+        ],
+        "recovery": [
+          "close"
+        ],
+        "budget": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "id": "boundary",
+      "input": {
+        "tracks": [
+          [
+            "open",
+            "x"
+          ],
+          [
+            "use",
+            "y"
+          ]
+        ],
+        "recovery": [
+          "close"
+        ],
+        "budget": {
+          "x": 1,
+          "y": 1
+        }
+      }
+    }
+  ],
+  "exercise": "并发共用单次资源与两项独立资源结果不同"
+}
