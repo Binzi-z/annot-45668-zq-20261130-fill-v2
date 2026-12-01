@@ -1,0 +1,147 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "unreachable-cond__empty-combo-shortest",
+  "kind": "shortest-failure",
+  "summary": "tier 固定 silver，tier==gold 条件臂不可达（其重型组合被分析器剪除）；空组合在可达的 silver 首动作处即不足。",
+  "stop_after_goal": false,
+  "plan_id": "scenario-unreachable",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "scenario-unreachable",
+    "title": "场景 S4：条件路径不可达（静态上下文矛盾）",
+    "description": "tier 在 initial_ctx 中固定为 silver 且没有任何动作改写它，因此 cond(tier==gold) 的 then 臂（需要 audit:gold、R_GOLD、gold-token×3）对所有上下文值都不可达。分析器必须剪除该臂：最小组合只含 silver 可达路径的范围；暴力枚举在同一世界下独立得到相同结论。",
+    "mutex_groups": [],
+    "initial_ctx": {
+      "tier": "silver"
+    },
+    "context_domains": {},
+    "actions": {
+      "U_OK": {
+        "title": "可达前缀：需要范围 maint:silver",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "maint",
+            "obj": "silver"
+          }
+        ]
+      },
+      "U_GOLD": {
+        "title": "不可达 gold 臂：重型组合（必须被剪除）",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "audit",
+            "obj": "gold"
+          },
+          {
+            "k": "role",
+            "role": "R_GOLD"
+          },
+          {
+            "k": "once",
+            "res": "gold-token",
+            "n": 3
+          }
+        ]
+      },
+      "U_PASS": {
+        "title": "可达 else：空操作",
+        "requires": []
+      },
+      "U_AFTER": {
+        "title": "汇合后：需要范围 close:silver",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "close",
+            "obj": "silver"
+          }
+        ]
+      }
+    },
+    "root": {
+      "seq": [
+        {
+          "do": "U_OK"
+        },
+        {
+          "cond": {
+            "if": {
+              "eq": [
+                "tier",
+                "gold"
+              ]
+            },
+            "then": {
+              "do": "U_GOLD"
+            },
+            "else": {
+              "do": "U_PASS"
+            }
+          }
+        },
+        {
+          "do": "U_AFTER"
+        }
+      ]
+    },
+    "declared": {
+      "scopes": [
+        [
+          "maint",
+          "silver"
+        ],
+        [
+          "close",
+          "silver"
+        ]
+      ],
+      "roles": [],
+      "once": {}
+    }
+  },
+  "combo": {
+    "scopes": [],
+    "roles": [],
+    "once": {}
+  },
+  "ctx": {
+    "tier": "silver"
+  },
+  "mode": "nominal",
+  "restore_policy": "scoped",
+  "decisions": [
+    "act:U_OK@root"
+  ],
+  "length_actions": 1,
+  "search_stats": {
+    "popped": 1,
+    "transitions": 1
+  },
+  "expected": {
+    "status": "failed",
+    "reason": "missing-scope",
+    "events": [
+      {
+        "kind": "action",
+        "aid": "U_OK",
+        "ok": false,
+        "reason": "missing-scope",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {},
+      "held_roles": {},
+      "ctx": {
+        "tier": "silver"
+      },
+      "refundable_pools": []
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

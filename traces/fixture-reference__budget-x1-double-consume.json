@@ -1,0 +1,131 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "fixture-reference__budget-x1-double-consume",
+  "kind": "shortest-failure",
+  "summary": "reference: 两条并发 track 都消费单次资源 x，声明 budget.x=1；最短不足路径为两次消费中的第二次被拒（once-exhausted）。",
+  "stop_after_goal": false,
+  "plan_id": "fixture:reference",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "fixture:reference",
+    "title": "fixture adapter — reference",
+    "source_fixture": "fixture.json",
+    "actions": {
+      "F00": {
+        "title": "track 0: open x",
+        "requires": [
+          {
+            "k": "once",
+            "res": "x",
+            "n": 1
+          }
+        ],
+        "fixture_verb": "open",
+        "fixture_object": "x"
+      },
+      "F01": {
+        "title": "track 1: use x",
+        "requires": [
+          {
+            "k": "once",
+            "res": "x",
+            "n": 1
+          }
+        ],
+        "fixture_verb": "use",
+        "fixture_object": "x"
+      },
+      "REC00": {
+        "title": "abstract recovery action: close",
+        "requires": [],
+        "fixture_recovery_verb": "close"
+      }
+    },
+    "root": {
+      "try": {
+        "body": {
+          "par": [
+            {
+              "do": "F00"
+            },
+            {
+              "do": "F01"
+            }
+          ]
+        },
+        "recover": {
+          "seq": [
+            {
+              "do": "REC00"
+            }
+          ]
+        }
+      }
+    },
+    "initial_ctx": {},
+    "context_domains": {},
+    "mutex_groups": []
+  },
+  "combo": {
+    "scopes": [],
+    "roles": [],
+    "once": {
+      "x": 1
+    }
+  },
+  "ctx": {},
+  "mode": "nominal",
+  "restore_policy": "scoped",
+  "decisions": [
+    "0/act:F00@root#b0",
+    "1/act:F01@root#b1"
+  ],
+  "length_actions": 2,
+  "search_stats": {
+    "popped": 2,
+    "transitions": 3
+  },
+  "expected": {
+    "status": "failed",
+    "reason": "once-exhausted",
+    "events": [
+      {
+        "kind": "action",
+        "aid": "F00",
+        "ok": true,
+        "reason": null,
+        "consumed": {
+          "x": 1
+        },
+        "restored": {},
+        "acquired": [],
+        "released": []
+      },
+      {
+        "kind": "action",
+        "aid": "F01",
+        "ok": false,
+        "reason": "once-exhausted",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {
+        "x": 0
+      },
+      "held_roles": {},
+      "ctx": {},
+      "refundable_pools": [
+        {
+          "owner": "branch:root#b0",
+          "resource": "x",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

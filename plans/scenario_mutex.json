@@ -1,0 +1,36 @@
+{
+  "schema": "capcheck-plan/1",
+  "id": "scenario-mutex",
+  "title": "场景 S5：互斥角色的并行调度（可序列化成功）",
+  "description": "mutex_groups 声明 R_OP 与 R_AUD 互斥。两个并行分支分别使用 R_OP（范围 use:a）与 R_AUD（范围 use:b），角色租约在单个抽象动作内隐式获取/释放；搜索所有交错后存在串行化调度，因此授予两个角色各一个凭据即充分，枚举复核一致。",
+  "mutex_groups": [["R_OP", "R_AUD"]],
+  "initial_ctx": {},
+  "context_domains": {},
+  "actions": {
+    "M_ALPHA": {
+      "title": "alpha 分支：R_OP + 范围 use:a",
+      "requires": [
+        {"k": "scope", "verb": "use", "obj": "a"},
+        {"k": "role", "role": "R_OP"}
+      ]
+    },
+    "M_BETA": {
+      "title": "beta 分支：R_AUD + 范围 use:b（与 R_OP 同组互斥）",
+      "requires": [
+        {"k": "scope", "verb": "use", "obj": "b"},
+        {"k": "role", "role": "R_AUD"}
+      ]
+    }
+  },
+  "root": {
+    "par": [
+      {"do": "M_ALPHA"},
+      {"do": "M_BETA"}
+    ]
+  },
+  "declared": {
+    "scopes": [["use", "a"], ["use", "b"]],
+    "roles": ["R_OP", "R_AUD"],
+    "once": {}
+  }
+}

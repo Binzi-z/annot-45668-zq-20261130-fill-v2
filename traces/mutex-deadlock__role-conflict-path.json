@@ -1,0 +1,149 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "mutex-deadlock__role-conflict-path",
+  "kind": "shortest-failure",
+  "summary": "外层显式持有 R_OP 跨越并行片段，两个分支的角色动作必然 role-busy/role-mutex；即使授予全部能力也无解——这是计划结构缺陷，不是组合不足。",
+  "stop_after_goal": false,
+  "plan_id": "scenario-mutex-deadlock",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "scenario-mutex-deadlock",
+    "title": "场景 S6：互斥角色长租约跨越并行片段（结构性不可调度）",
+    "description": "D_LOCK 在并行片段之前显式获取 R_OP 且直到 join 之后的 D_UNLOCK 才释放。并行片段内 D_ALPHA 再请求 R_OP（role-busy），D_BETA 请求与 R_OP 同组互斥的 R_AUD（role-mutex）。任何交错都失败，即使授予全部角色/范围也不存在成功组合——这是计划结构缺陷，分析器将候选标记为 blocked 并给出最短冲突路径。",
+    "mutex_groups": [
+      [
+        "R_OP",
+        "R_AUD"
+      ]
+    ],
+    "initial_ctx": {},
+    "context_domains": {},
+    "actions": {
+      "D_LOCK": {
+        "title": "外层显式获取 R_OP 长租约",
+        "requires": [
+          {
+            "k": "role",
+            "role": "R_OP"
+          }
+        ],
+        "effects": {
+          "acquire_role": [
+            "R_OP"
+          ]
+        }
+      },
+      "D_ALPHA": {
+        "title": "并行 alpha：再次隐式请求 R_OP（与外层持有冲突）",
+        "requires": [
+          {
+            "k": "role",
+            "role": "R_OP"
+          }
+        ]
+      },
+      "D_BETA": {
+        "title": "并行 beta：请求 R_AUD（与已持有的 R_OP 互斥）",
+        "requires": [
+          {
+            "k": "role",
+            "role": "R_AUD"
+          }
+        ]
+      },
+      "D_UNLOCK": {
+        "title": "join 后释放 R_OP（永远无法到达）",
+        "requires": [],
+        "effects": {
+          "release_role": [
+            "R_OP"
+          ]
+        }
+      }
+    },
+    "root": {
+      "seq": [
+        {
+          "do": "D_LOCK"
+        },
+        {
+          "par": [
+            {
+              "do": "D_ALPHA"
+            },
+            {
+              "do": "D_BETA"
+            }
+          ]
+        },
+        {
+          "do": "D_UNLOCK"
+        }
+      ]
+    },
+    "declared": {
+      "roles": [
+        "R_OP",
+        "R_AUD"
+      ]
+    }
+  },
+  "combo": {
+    "scopes": [],
+    "roles": [
+      "R_AUD",
+      "R_OP"
+    ],
+    "once": {}
+  },
+  "ctx": {},
+  "mode": "nominal",
+  "restore_policy": "scoped",
+  "decisions": [
+    "act:D_LOCK@root",
+    "0/act:D_ALPHA@root#b0"
+  ],
+  "length_actions": 2,
+  "search_stats": {
+    "popped": 2,
+    "transitions": 2
+  },
+  "expected": {
+    "status": "failed",
+    "reason": "role-busy",
+    "events": [
+      {
+        "kind": "action",
+        "aid": "D_LOCK",
+        "ok": true,
+        "reason": null,
+        "consumed": {},
+        "restored": {},
+        "acquired": [
+          "R_OP",
+          "R_OP"
+        ],
+        "released": []
+      },
+      {
+        "kind": "action",
+        "aid": "D_ALPHA",
+        "ok": false,
+        "reason": "role-busy",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {},
+      "held_roles": {
+        "R_OP": "root"
+      },
+      "ctx": {},
+      "refundable_pools": []
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

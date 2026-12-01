@@ -1,0 +1,197 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "recovery-trap__scoped-restore-noop-witness",
+  "kind": "witness",
+  "summary": "S 分支先消费 q，F 分支消费 q 被拒后进入回收；F 自己的作用域没有任何已消费 q，作用域回收归还 0 —— 失败分支不能恢复成功兄弟分支已消费的令牌。",
+  "stop_after_goal": true,
+  "plan_id": "scenario-recovery-trap",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "scenario-recovery-trap",
+    "title": "场景 S3：回收作用域陷阱（失败分支不得无条件恢复兄弟分支已消费能力）",
+    "description": "S 分支成功消费单次资源 q；F 分支在 try 内先消费 q、再执行需要缺失范围 lock:f 的 F2 而失败，回收动作 RQ 声明 restore q。正确语义下归还是按 try 作用域记账的：若 F 自己的消费未发生（q 已被 S 耗尽导致 F1 被拒），RQ 归还 0，S 的消费仍在账上；若 F1 成功后 F2 失败，RQ 只归还 F 作用域自己的 1 个。global 策略（无条件归还所有所有者）是测试中的不安全对照。",
+    "mutex_groups": [],
+    "initial_ctx": {},
+    "context_domains": {},
+    "actions": {
+      "S1": {
+        "title": "成功兄弟分支：消费 q",
+        "requires": [
+          {
+            "k": "once",
+            "res": "q",
+            "n": 1
+          }
+        ]
+      },
+      "S2": {
+        "title": "成功兄弟分支：收尾（无能力）",
+        "requires": []
+      },
+      "F1": {
+        "title": "失败分支 try 体：消费 q",
+        "requires": [
+          {
+            "k": "once",
+            "res": "q",
+            "n": 1
+          }
+        ]
+      },
+      "F2": {
+        "title": "失败分支 try 体：需要未授予的参数化范围 lock:f（触发回收）",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "lock",
+            "obj": "f"
+          }
+        ]
+      },
+      "RQ": {
+        "title": "回收：按当前 try 作用域归还 q（n=1）",
+        "requires": [],
+        "effects": {
+          "restore": [
+            {
+              "res": "q",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "RC": {
+        "title": "回收收尾动作（抽象）",
+        "requires": []
+      }
+    },
+    "root": {
+      "par": [
+        {
+          "seq": [
+            {
+              "do": "S1"
+            },
+            {
+              "do": "S2"
+            }
+          ]
+        },
+        {
+          "try": {
+            "body": {
+              "seq": [
+                {
+                  "do": "F1"
+                },
+                {
+                  "do": "F2"
+                }
+              ]
+            },
+            "recover": {
+              "seq": [
+                {
+                  "do": "RQ"
+                },
+                {
+                  "do": "RC"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "declared": {
+      "once": {
+        "q": 1
+      }
+    }
+  },
+  "combo": {
+    "scopes": [],
+    "roles": [],
+    "once": {
+      "q": 1
+    }
+  },
+  "ctx": {},
+  "mode": "resilient",
+  "restore_policy": "scoped",
+  "decisions": [
+    "0/act:S1@root#b0",
+    "1/act:F1@root#b1",
+    "1/act:RQ@root#b1"
+  ],
+  "length_actions": 3,
+  "search_stats": {
+    "popped": 5,
+    "transitions": 9
+  },
+  "expected": {
+    "status": "witness",
+    "reason": null,
+    "events": [
+      {
+        "kind": "action",
+        "aid": "S1",
+        "ok": true,
+        "reason": null,
+        "consumed": {
+          "q": 1
+        },
+        "restored": {},
+        "acquired": [],
+        "released": []
+      },
+      {
+        "kind": "action",
+        "aid": "F1",
+        "ok": false,
+        "reason": "once-exhausted",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      },
+      {
+        "kind": "catch",
+        "reason": "once-exhausted",
+        "catch": {
+          "try_nid": "root.par[1]",
+          "tsid": "root.par[1]",
+          "recover_nid": "root.par[1].try.recover",
+          "level": "stack"
+        }
+      },
+      {
+        "kind": "action",
+        "aid": "RQ",
+        "ok": true,
+        "reason": null,
+        "consumed": {},
+        "restored": {
+          "q": 0
+        },
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {
+        "q": 0
+      },
+      "held_roles": {},
+      "ctx": {},
+      "refundable_pools": [
+        {
+          "owner": "branch:root#b0",
+          "resource": "q",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

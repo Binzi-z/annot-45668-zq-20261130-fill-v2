@@ -1,0 +1,38 @@
+{
+  "schema": "capcheck-plan/1",
+  "id": "scenario-incomparable",
+  "title": "场景 S1：条件替代路径产生不可比较的资源组合",
+  "description": "mode 是运行期可变上下文域。fast 臂需要 {once big×2, scope snapshot:edge1, role R_AUD}；full 臂需要 {scope maint:db1, role R_OP}。两条路径都可达，因此最小能力组合是两个互不包含的 Combo（反链）；覆盖所有世界的唯一通用最小组合是二者的最小上界（并集，once 取 max）。",
+  "mutex_groups": [["R_OP", "R_AUD"]],
+  "initial_ctx": {},
+  "context_domains": {"mode": ["fast", "full"]},
+  "actions": {
+    "A_FAST": {
+      "title": "fast 条件臂：大快照",
+      "requires": [
+        {"k": "once", "res": "big", "n": 2},
+        {"k": "scope", "verb": "snapshot", "obj": "edge1"},
+        {"k": "role", "role": "R_AUD"}
+      ]
+    },
+    "A_FULL": {
+      "title": "full 条件臂：常规维护",
+      "requires": [
+        {"k": "scope", "verb": "maint", "obj": "db1"},
+        {"k": "role", "role": "R_OP"}
+      ]
+    }
+  },
+  "root": {
+    "cond": {
+      "if": {"eq": ["mode", "fast"]},
+      "then": {"do": "A_FAST"},
+      "else": {"do": "A_FULL"}
+    }
+  },
+  "declared": {
+    "scopes": [["snapshot", "edge1"], ["maint", "db1"]],
+    "roles": ["R_AUD", "R_OP"],
+    "once": {"big": 2}
+  }
+}

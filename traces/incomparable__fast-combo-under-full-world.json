@@ -1,0 +1,151 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "incomparable__fast-combo-under-full-world",
+  "kind": "shortest-failure",
+  "summary": "fast 臂的最小组合 {once:big} 与 full 臂的最小组合 {scope/role...} 互不包含；只授予 fast 组合时，full 世界在首个 full 臂动作处不足。",
+  "stop_after_goal": false,
+  "plan_id": "scenario-incomparable",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "scenario-incomparable",
+    "title": "场景 S1：条件替代路径产生不可比较的资源组合",
+    "description": "mode 是运行期可变上下文域。fast 臂需要 {once big×2, scope snapshot:edge1, role R_AUD}；full 臂需要 {scope maint:db1, role R_OP}。两条路径都可达，因此最小能力组合是两个互不包含的 Combo（反链）；覆盖所有世界的唯一通用最小组合是二者的最小上界（并集，once 取 max）。",
+    "mutex_groups": [
+      [
+        "R_OP",
+        "R_AUD"
+      ]
+    ],
+    "initial_ctx": {},
+    "context_domains": {
+      "mode": [
+        "fast",
+        "full"
+      ]
+    },
+    "actions": {
+      "A_FAST": {
+        "title": "fast 条件臂：大快照",
+        "requires": [
+          {
+            "k": "once",
+            "res": "big",
+            "n": 2
+          },
+          {
+            "k": "scope",
+            "verb": "snapshot",
+            "obj": "edge1"
+          },
+          {
+            "k": "role",
+            "role": "R_AUD"
+          }
+        ]
+      },
+      "A_FULL": {
+        "title": "full 条件臂：常规维护",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "maint",
+            "obj": "db1"
+          },
+          {
+            "k": "role",
+            "role": "R_OP"
+          }
+        ]
+      }
+    },
+    "root": {
+      "cond": {
+        "if": {
+          "eq": [
+            "mode",
+            "fast"
+          ]
+        },
+        "then": {
+          "do": "A_FAST"
+        },
+        "else": {
+          "do": "A_FULL"
+        }
+      }
+    },
+    "declared": {
+      "scopes": [
+        [
+          "snapshot",
+          "edge1"
+        ],
+        [
+          "maint",
+          "db1"
+        ]
+      ],
+      "roles": [
+        "R_AUD",
+        "R_OP"
+      ],
+      "once": {
+        "big": 2
+      }
+    }
+  },
+  "combo": {
+    "scopes": [
+      [
+        "snapshot",
+        "edge1"
+      ]
+    ],
+    "roles": [
+      "R_AUD"
+    ],
+    "once": {
+      "big": 2
+    }
+  },
+  "ctx": {
+    "mode": "full"
+  },
+  "mode": "nominal",
+  "restore_policy": "scoped",
+  "decisions": [
+    "act:A_FULL@root"
+  ],
+  "length_actions": 1,
+  "search_stats": {
+    "popped": 1,
+    "transitions": 1
+  },
+  "expected": {
+    "status": "failed",
+    "reason": "missing-scope",
+    "events": [
+      {
+        "kind": "action",
+        "aid": "A_FULL",
+        "ok": false,
+        "reason": "missing-scope",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {
+        "big": 2
+      },
+      "held_roles": {},
+      "ctx": {
+        "mode": "full"
+      },
+      "refundable_pools": []
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

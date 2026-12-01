@@ -1,0 +1,181 @@
+{
+  "schema": "capcheck-plan/1",
+  "id": "maint-synth-01",
+  "title": "合成维护计划 M01：条件分支 + 并行片段 + 失败回收 + 参数化对象范围 + 互斥角色",
+  "description": "动作均为抽象编号，不映射真实系统命令。mode 是运行期上下文域（full/fast 两条可达条件路径）；tier 固定 silver，因此 tier==gold 条件臂静态不可达。并行片段 alpha/beta 各消费一次单次资源 win；alpha/beta 内部各有 try/recover，回收只归还本 try 作用域内消费的令牌。结尾用显式 R_LOCK 租约包裹清理序列。",
+  "objects": ["x", "db1", "db2", "edge1"],
+  "roles": ["R_OP", "R_AUD", "R_LOCK", "R_GOLD"],
+  "mutex_groups": [["R_OP", "R_AUD"]],
+  "initial_ctx": {"tier": "silver"},
+  "context_domains": {"mode": ["full", "fast"]},
+  "actions": {
+    "A01": {
+      "title": "抽象动作 A01：打开维护对象 x（参数化范围 open:x）",
+      "requires": [{"k": "scope", "verb": "open", "obj": "x"}]
+    },
+    "A_MAINT": {
+      "title": "抽象动作 A_MAINT：对参数目标 $target 执行维护（范围 maint:$target + 角色 R_OP）",
+      "requires": [
+        {"k": "scope", "verb": "maint", "obj": "$target"},
+        {"k": "role", "role": "R_OP"}
+      ]
+    },
+    "A_FAST_BIG": {
+      "title": "抽象动作 A_FAST_BIG：fast 臂大批量快照（单次 big×2、范围 snapshot:edge1、互斥角色 R_AUD）",
+      "requires": [
+        {"k": "once", "res": "big", "n": 2},
+        {"k": "scope", "verb": "snapshot", "obj": "edge1"},
+        {"k": "role", "role": "R_AUD"}
+      ]
+    },
+    "A_GOLD_AUD": {
+      "title": "抽象动作 A_GOLD_AUD：不可达 gold 臂的高级审计（范围 audit:gold、角色 R_GOLD、单次 gold-token×3）",
+      "requires": [
+        {"k": "scope", "verb": "audit", "obj": "gold"},
+        {"k": "role", "role": "R_GOLD"},
+        {"k": "once", "res": "gold-token", "n": 3}
+      ]
+    },
+    "A_PASS": {
+      "title": "抽象动作 A_PASS：条件 else 空操作",
+      "requires": []
+    },
+    "A_WIN_A": {
+      "title": "抽象动作 A_WIN_A：alpha 分支消费单次窗口令牌 win×1",
+      "requires": [{"k": "once", "res": "win", "n": 1}]
+    },
+    "A_OP_DB1": {
+      "title": "抽象动作 A_OP_DB1：alpha 分支对 db1 的角色化维护（范围 maint:db1 + R_OP）",
+      "requires": [
+        {"k": "scope", "verb": "maint", "obj": "db1"},
+        {"k": "role", "role": "R_OP"}
+      ]
+    },
+    "A_WIN_B": {
+      "title": "抽象动作 A_WIN_B：beta 分支消费单次窗口令牌 win×1（与 alpha 并发重复消费同一资源）",
+      "requires": [{"k": "once", "res": "win", "n": 1}]
+    },
+    "A_BETA_LOCK": {
+      "title": "抽象动作 A_BETA_LOCK：beta 分支以互斥角色 R_LOCK 执行",
+      "requires": [{"k": "role", "role": "R_LOCK"}]
+    },
+    "A_REC_WIN_A": {
+      "title": "回收动作 A_REC_WIN_A：仅归还 alpha 本 try 作用域内消费的 win 令牌",
+      "requires": [],
+      "effects": {"restore": [{"res": "win", "n": 1}]}
+    },
+    "A_REC_CLOSE_X": {
+      "title": "回收动作 A_REC_CLOSE_X：关闭 x（范围 close:x）",
+      "requires": [{"k": "scope", "verb": "close", "obj": "x"}]
+    },
+    "A_REC_WIN_B": {
+      "title": "回收动作 A_REC_WIN_B：仅归还 beta 本 try 作用域内消费的 win 令牌",
+      "requires": [],
+      "effects": {"restore": [{"res": "win", "n": 1}]}
+    },
+    "A_LOCK_ACQ": {
+      "title": "抽象动作 A_LOCK_ACQ：显式获取 R_LOCK 长租约并跨越清理序列",
+      "requires": [{"k": "role", "role": "R_LOCK"}],
+      "effects": {"acquire_role": ["R_LOCK"]}
+    },
+    "A_CLOSE_DB1": {
+      "title": "抽象动作 A_CLOSE_DB1：关闭 db1（范围 close:db1）",
+      "requires": [{"k": "scope", "verb": "close", "obj": "db1"}]
+    },
+    "A_CLOSE_DB2": {
+      "title": "抽象动作 A_CLOSE_DB2：关闭 db2（范围 close:db2）",
+      "requires": [{"k": "scope", "verb": "close", "obj": "db2"}]
+    },
+    "A_CLOSE_X": {
+      "title": "抽象动作 A_CLOSE_X：最终关闭 x（范围 close:x）",
+      "requires": [{"k": "scope", "verb": "close", "obj": "x"}]
+    },
+    "A_LOCK_REL": {
+      "title": "抽象动作 A_LOCK_REL：释放 R_LOCK 长租约",
+      "requires": [],
+      "effects": {"release_role": ["R_LOCK"]}
+    }
+  },
+  "root": {
+    "seq": [
+      {"do": "A01"},
+      {
+        "cond": {
+          "if": {"eq": ["mode", "fast"]},
+          "then": {"do": "A_FAST_BIG"},
+          "else": {
+            "each": {
+              "var": "target",
+              "over": ["db1", "db2"],
+              "body": {"do": "A_MAINT"}
+            }
+          }
+        }
+      },
+      {
+        "cond": {
+          "if": {"eq": ["tier", "gold"]},
+          "then": {"do": "A_GOLD_AUD"},
+          "else": {"do": "A_PASS"}
+        }
+      },
+      {
+        "par": [
+          {
+            "try": {
+              "body": {
+                "seq": [
+                  {"do": "A_WIN_A"},
+                  {"do": "A_OP_DB1"}
+                ]
+              },
+              "recover": {
+                "seq": [
+                  {"do": "A_REC_WIN_A"},
+                  {"do": "A_REC_CLOSE_X"}
+                ]
+              }
+            }
+          },
+          {
+            "try": {
+              "body": {
+                "seq": [
+                  {"do": "A_WIN_B"},
+                  {"do": "A_BETA_LOCK"}
+                ]
+              },
+              "recover": {
+                "seq": [
+                  {"do": "A_REC_WIN_B"}
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "seq": [
+          {"do": "A_LOCK_ACQ"},
+          {"do": "A_CLOSE_DB1"},
+          {"do": "A_CLOSE_DB2"},
+          {"do": "A_CLOSE_X"},
+          {"do": "A_LOCK_REL"}
+        ]
+      }
+    ]
+  },
+  "declared": {
+    "scopes": [
+      ["open", "x"],
+      ["maint", "db1"],
+      ["maint", "db2"],
+      ["snapshot", "edge1"],
+      ["close", "db1"],
+      ["close", "db2"],
+      ["close", "x"]
+    ],
+    "roles": ["R_OP", "R_AUD", "R_LOCK"],
+    "once": {"win": 2, "big": 2}
+  }
+}

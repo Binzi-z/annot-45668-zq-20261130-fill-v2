@@ -1,0 +1,4782 @@
+{
+  "generated_at": "2026-12-01T17:06:06.359184+00:00",
+  "python": "3.12.1",
+  "python_executable": "D:\\python\\python3.12.0\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "commands": {
+    "analyze": "python -m capcheck.cli analyze plans/maintenance_plan.json",
+    "enumerate": "python -m capcheck.cli enumerate plans/scenario_incomparable.json",
+    "replay": "python -m capcheck.cli replay traces/<trace-id>.json",
+    "tests": "python -m unittest discover -s tests -v",
+    "scale": "python -m capcheck.cli scale --k-max 8 --enum-k-max 4"
+  },
+  "fixture": [
+    {
+      "case_id": "reference",
+      "exercise": "并发共用单次资源与两项独立资源结果不同",
+      "declared_budget": {
+        "scopes": [],
+        "roles": [],
+        "once": {
+          "x": 1
+        }
+      },
+      "analysis": {
+        "plan_id": "fixture:reference",
+        "title": "fixture adapter — reference",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root.try.body",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root.try.body",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 2
+              }
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 2
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [],
+          "roles": [],
+          "once": {
+            "x": 2
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 2
+              }
+            },
+            "worlds": {
+              "<empty>": true
+            },
+            "verified": true
+          },
+          "Combo(once{x=2})": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 2
+              }
+            },
+            "ctx": {},
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 2
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "fixture:reference",
+        "scope_atoms": [],
+        "role_atoms": [],
+        "once_resources": [
+          "x"
+        ],
+        "grid_sizes": [
+          3
+        ],
+        "combos_tested": 3,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 2
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 2
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "case_id": "boundary",
+      "exercise": "并发共用单次资源与两项独立资源结果不同",
+      "declared_budget": {
+        "scopes": [],
+        "roles": [],
+        "once": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "analysis": {
+        "plan_id": "fixture:boundary",
+        "title": "fixture adapter — boundary",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root.try.body",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root.try.body",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 1,
+                "y": 1
+              }
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [],
+          "roles": [],
+          "once": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 1,
+                "y": 1
+              }
+            },
+            "worlds": {
+              "<empty>": true
+            },
+            "verified": true
+          },
+          "Combo(once{x=1,y=1})": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "x": 1,
+                "y": 1
+              }
+            },
+            "ctx": {},
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "fixture:boundary",
+        "scope_atoms": [],
+        "role_atoms": [],
+        "once_resources": [
+          "x",
+          "y"
+        ],
+        "grid_sizes": [
+          2,
+          2
+        ],
+        "combos_tested": 4,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    }
+  ],
+  "plans": [
+    {
+      "file": "plans\\maintenance_plan.json",
+      "plan_id": "maint-synth-01",
+      "title": "合成维护计划 M01：条件分支 + 并行片段 + 失败回收 + 参数化对象范围 + 互斥角色",
+      "analysis": {
+        "plan_id": "maint-synth-01",
+        "title": "合成维护计划 M01：条件分支 + 并行片段 + 失败回收 + 参数化对象范围 + 互斥角色",
+        "worlds": [
+          {
+            "tier": "silver",
+            "mode": "full"
+          },
+          {
+            "tier": "silver",
+            "mode": "fast"
+          }
+        ],
+        "unreachable_arms": [
+          {
+            "cond_nid": "root.seq[2]",
+            "arm": "then",
+            "predicate": {
+              "eq": [
+                "tier",
+                "gold"
+              ]
+            },
+            "reason": "guard unsatisfiable for all context values"
+          }
+        ],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[seq[1]=then,seq[2]=else,par0,par1]",
+            "ctx": {
+              "mode": "fast",
+              "tier": "silver"
+            },
+            "decisions": [
+              {
+                "cond_nid": "root.seq[1]",
+                "arm": "then",
+                "predicate": {
+                  "eq": [
+                    "mode",
+                    "fast"
+                  ]
+                },
+                "ctx_after": {
+                  "tier": [
+                    "silver"
+                  ],
+                  "mode": [
+                    "fast"
+                  ]
+                }
+              },
+              {
+                "cond_nid": "root.seq[2]",
+                "arm": "else",
+                "predicate": {
+                  "eq": [
+                    "tier",
+                    "gold"
+                  ]
+                },
+                "ctx_after": {
+                  "tier": [
+                    "silver"
+                  ],
+                  "mode": [
+                    "fast"
+                  ]
+                }
+              },
+              {
+                "par_nid": "root.seq[3]",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root.seq[3]",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "db1"
+                ],
+                [
+                  "close",
+                  "db2"
+                ],
+                [
+                  "close",
+                  "x"
+                ],
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "open",
+                  "x"
+                ],
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_LOCK",
+                "R_OP"
+              ],
+              "once": {
+                "big": 2,
+                "win": 2
+              }
+            }
+          },
+          {
+            "pid": 1,
+            "label": "path-01[seq[1]=else,seq[2]=else,par0,par1]",
+            "ctx": {
+              "mode": "full",
+              "tier": "silver"
+            },
+            "decisions": [
+              {
+                "cond_nid": "root.seq[1]",
+                "arm": "else",
+                "predicate": {
+                  "eq": [
+                    "mode",
+                    "fast"
+                  ]
+                },
+                "ctx_after": {
+                  "tier": [
+                    "silver"
+                  ],
+                  "mode": [
+                    "full"
+                  ]
+                }
+              },
+              {
+                "cond_nid": "root.seq[2]",
+                "arm": "else",
+                "predicate": {
+                  "eq": [
+                    "tier",
+                    "gold"
+                  ]
+                },
+                "ctx_after": {
+                  "tier": [
+                    "silver"
+                  ],
+                  "mode": [
+                    "full"
+                  ]
+                }
+              },
+              {
+                "par_nid": "root.seq[3]",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root.seq[3]",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "db1"
+                ],
+                [
+                  "close",
+                  "db2"
+                ],
+                [
+                  "close",
+                  "x"
+                ],
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "maint",
+                  "db2"
+                ],
+                [
+                  "open",
+                  "x"
+                ]
+              ],
+              "roles": [
+                "R_LOCK",
+                "R_OP"
+              ],
+              "once": {
+                "win": 2
+              }
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "maint",
+                "db2"
+              ],
+              [
+                "open",
+                "x"
+              ]
+            ],
+            "roles": [
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "win": 2
+            }
+          },
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "open",
+                "x"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2,
+              "win": 2
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "maint",
+                "db2"
+              ],
+              [
+                "open",
+                "x"
+              ]
+            ],
+            "roles": [
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "win": 2
+            }
+          },
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "open",
+                "x"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2,
+              "win": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "close",
+              "db1"
+            ],
+            [
+              "close",
+              "db2"
+            ],
+            [
+              "close",
+              "x"
+            ],
+            [
+              "maint",
+              "db1"
+            ],
+            [
+              "maint",
+              "db2"
+            ],
+            [
+              "open",
+              "x"
+            ],
+            [
+              "snapshot",
+              "edge1"
+            ]
+          ],
+          "roles": [
+            "R_AUD",
+            "R_LOCK",
+            "R_OP"
+          ],
+          "once": {
+            "big": 2,
+            "win": 2
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "db1"
+                ],
+                [
+                  "close",
+                  "db2"
+                ],
+                [
+                  "close",
+                  "x"
+                ],
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "maint",
+                  "db2"
+                ],
+                [
+                  "open",
+                  "x"
+                ],
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_LOCK",
+                "R_OP"
+              ],
+              "once": {
+                "big": 2,
+                "win": 2
+              }
+            },
+            "worlds": {
+              "mode=full,tier=silver": true,
+              "mode=fast,tier=silver": true
+            },
+            "verified": true
+          },
+          "Combo(scope{close:db1,close:db2,close:x,maint:db1,maint:db2,open:x} role{R_LOCK,R_OP} once{win=2})": {
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "db1"
+                ],
+                [
+                  "close",
+                  "db2"
+                ],
+                [
+                  "close",
+                  "x"
+                ],
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "maint",
+                  "db2"
+                ],
+                [
+                  "open",
+                  "x"
+                ]
+              ],
+              "roles": [
+                "R_LOCK",
+                "R_OP"
+              ],
+              "once": {
+                "win": 2
+              }
+            },
+            "ctx": {
+              "mode": "full",
+              "tier": "silver"
+            },
+            "verified": true
+          },
+          "Combo(scope{close:db1,close:db2,close:x,maint:db1,open:x,snapshot:edge1} role{R_AUD,R_LOCK,R_OP} once{big=2,win=2})": {
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "db1"
+                ],
+                [
+                  "close",
+                  "db2"
+                ],
+                [
+                  "close",
+                  "x"
+                ],
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "open",
+                  "x"
+                ],
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_LOCK",
+                "R_OP"
+              ],
+              "once": {
+                "big": 2,
+                "win": 2
+              }
+            },
+            "ctx": {
+              "mode": "fast",
+              "tier": "silver"
+            },
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "maint",
+                "db2"
+              ],
+              [
+                "open",
+                "x"
+              ]
+            ],
+            "roles": [
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "win": 2
+            }
+          },
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "open",
+                "x"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2,
+              "win": 2
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "maint-synth-01",
+        "scope_atoms": [
+          [
+            "audit",
+            "gold"
+          ],
+          [
+            "close",
+            "db1"
+          ],
+          [
+            "close",
+            "db2"
+          ],
+          [
+            "close",
+            "x"
+          ],
+          [
+            "maint",
+            "db1"
+          ],
+          [
+            "maint",
+            "db2"
+          ],
+          [
+            "open",
+            "x"
+          ],
+          [
+            "snapshot",
+            "edge1"
+          ]
+        ],
+        "role_atoms": [
+          "R_AUD",
+          "R_GOLD",
+          "R_LOCK",
+          "R_OP"
+        ],
+        "once_resources": [
+          "big",
+          "gold-token",
+          "win"
+        ],
+        "grid_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3
+        ],
+        "combos_tested": 147456,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "maint",
+                "db2"
+              ],
+              [
+                "open",
+                "x"
+              ]
+            ],
+            "roles": [
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "win": 2
+            }
+          },
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "open",
+                "x"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2,
+              "win": 2
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [
+              [
+                "close",
+                "db1"
+              ],
+              [
+                "close",
+                "db2"
+              ],
+              [
+                "close",
+                "x"
+              ],
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "maint",
+                "db2"
+              ],
+              [
+                "open",
+                "x"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_LOCK",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2,
+              "win": 2
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": [],
+      "enumeration_elapsed_ms": 13323.9
+    },
+    {
+      "file": "plans\\scenario_concurrent_once.json",
+      "plan_id": "scenario-concurrent-once",
+      "title": "场景 S2：一次性能力在两个并发分支被重复消费",
+      "analysis": {
+        "plan_id": "scenario-concurrent-once",
+        "title": "场景 S2：一次性能力在两个并发分支被重复消费",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [],
+          "roles": [],
+          "once": {
+            "q": 2
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            },
+            "worlds": {
+              "<empty>": true
+            },
+            "verified": true
+          },
+          "Combo(once{q=2})": {
+            "combo": {
+              "scopes": [],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            },
+            "ctx": {},
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "scenario-concurrent-once",
+        "scope_atoms": [],
+        "role_atoms": [],
+        "once_resources": [
+          "q"
+        ],
+        "grid_sizes": [
+          3
+        ],
+        "combos_tested": 3,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "file": "plans\\scenario_incomparable.json",
+      "plan_id": "scenario-incomparable",
+      "title": "场景 S1：条件替代路径产生不可比较的资源组合",
+      "analysis": {
+        "plan_id": "scenario-incomparable",
+        "title": "场景 S1：条件替代路径产生不可比较的资源组合",
+        "worlds": [
+          {
+            "mode": "fast"
+          },
+          {
+            "mode": "full"
+          }
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[root=then]",
+            "ctx": {
+              "mode": "fast"
+            },
+            "decisions": [
+              {
+                "cond_nid": "root",
+                "arm": "then",
+                "predicate": {
+                  "eq": [
+                    "mode",
+                    "fast"
+                  ]
+                },
+                "ctx_after": {
+                  "mode": [
+                    "fast"
+                  ]
+                }
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD"
+              ],
+              "once": {
+                "big": 2
+              }
+            }
+          },
+          {
+            "pid": 1,
+            "label": "path-01[root=else]",
+            "ctx": {
+              "mode": "full"
+            },
+            "decisions": [
+              {
+                "cond_nid": "root",
+                "arm": "else",
+                "predicate": {
+                  "eq": [
+                    "mode",
+                    "fast"
+                  ]
+                },
+                "ctx_after": {
+                  "mode": [
+                    "full"
+                  ]
+                }
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "maint",
+                  "db1"
+                ]
+              ],
+              "roles": [
+                "R_OP"
+              ],
+              "once": {}
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [
+              [
+                "maint",
+                "db1"
+              ]
+            ],
+            "roles": [
+              "R_OP"
+            ],
+            "once": {}
+          },
+          {
+            "scopes": [
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD"
+            ],
+            "once": {
+              "big": 2
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [
+              [
+                "maint",
+                "db1"
+              ]
+            ],
+            "roles": [
+              "R_OP"
+            ],
+            "once": {}
+          },
+          {
+            "scopes": [
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD"
+            ],
+            "once": {
+              "big": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "maint",
+              "db1"
+            ],
+            [
+              "snapshot",
+              "edge1"
+            ]
+          ],
+          "roles": [
+            "R_AUD",
+            "R_OP"
+          ],
+          "once": {
+            "big": 2
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [
+                [
+                  "maint",
+                  "db1"
+                ],
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {
+                "big": 2
+              }
+            },
+            "worlds": {
+              "mode=fast": true,
+              "mode=full": true
+            },
+            "verified": true
+          },
+          "Combo(scope{maint:db1} role{R_OP})": {
+            "combo": {
+              "scopes": [
+                [
+                  "maint",
+                  "db1"
+                ]
+              ],
+              "roles": [
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "ctx": {
+              "mode": "full"
+            },
+            "verified": true
+          },
+          "Combo(scope{snapshot:edge1} role{R_AUD} once{big=2})": {
+            "combo": {
+              "scopes": [
+                [
+                  "snapshot",
+                  "edge1"
+                ]
+              ],
+              "roles": [
+                "R_AUD"
+              ],
+              "once": {
+                "big": 2
+              }
+            },
+            "ctx": {
+              "mode": "fast"
+            },
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [
+              [
+                "maint",
+                "db1"
+              ]
+            ],
+            "roles": [
+              "R_OP"
+            ],
+            "once": {}
+          },
+          {
+            "scopes": [
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD"
+            ],
+            "once": {
+              "big": 2
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "scenario-incomparable",
+        "scope_atoms": [
+          [
+            "maint",
+            "db1"
+          ],
+          [
+            "snapshot",
+            "edge1"
+          ]
+        ],
+        "role_atoms": [
+          "R_AUD",
+          "R_OP"
+        ],
+        "once_resources": [
+          "big"
+        ],
+        "grid_sizes": [
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "combos_tested": 48,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [
+              [
+                "maint",
+                "db1"
+              ]
+            ],
+            "roles": [
+              "R_OP"
+            ],
+            "once": {}
+          },
+          {
+            "scopes": [
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD"
+            ],
+            "once": {
+              "big": 2
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [
+              [
+                "maint",
+                "db1"
+              ],
+              [
+                "snapshot",
+                "edge1"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {
+              "big": 2
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "file": "plans\\scenario_mutex.json",
+      "plan_id": "scenario-mutex",
+      "title": "场景 S5：互斥角色的并行调度（可序列化成功）",
+      "analysis": {
+        "plan_id": "scenario-mutex",
+        "title": "场景 S5：互斥角色的并行调度（可序列化成功）",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "use",
+                  "a"
+                ],
+                [
+                  "use",
+                  "b"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [
+              [
+                "use",
+                "a"
+              ],
+              [
+                "use",
+                "b"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [
+              [
+                "use",
+                "a"
+              ],
+              [
+                "use",
+                "b"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "use",
+              "a"
+            ],
+            [
+              "use",
+              "b"
+            ]
+          ],
+          "roles": [
+            "R_AUD",
+            "R_OP"
+          ],
+          "once": {}
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [
+                [
+                  "use",
+                  "a"
+                ],
+                [
+                  "use",
+                  "b"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "worlds": {
+              "<empty>": true
+            },
+            "verified": true
+          },
+          "Combo(scope{use:a,use:b} role{R_AUD,R_OP})": {
+            "combo": {
+              "scopes": [
+                [
+                  "use",
+                  "a"
+                ],
+                [
+                  "use",
+                  "b"
+                ]
+              ],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "ctx": {},
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [
+              [
+                "use",
+                "a"
+              ],
+              [
+                "use",
+                "b"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "scenario-mutex",
+        "scope_atoms": [
+          [
+            "use",
+            "a"
+          ],
+          [
+            "use",
+            "b"
+          ]
+        ],
+        "role_atoms": [
+          "R_AUD",
+          "R_OP"
+        ],
+        "once_resources": [],
+        "grid_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "combos_tested": 16,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [
+              [
+                "use",
+                "a"
+              ],
+              [
+                "use",
+                "b"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [
+              [
+                "use",
+                "a"
+              ],
+              [
+                "use",
+                "b"
+              ]
+            ],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "file": "plans\\scenario_mutex_deadlock.json",
+      "plan_id": "scenario-mutex-deadlock",
+      "title": "场景 S6：互斥角色长租约跨越并行片段（结构性不可调度）",
+      "analysis": {
+        "plan_id": "scenario-mutex-deadlock",
+        "title": "场景 S6：互斥角色长租约跨越并行片段（结构性不可调度）",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root.seq[1]",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root.seq[1]",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [],
+            "roles": [
+              "R_AUD",
+              "R_OP"
+            ],
+            "once": {}
+          }
+        ],
+        "universal_combo": {
+          "scopes": [],
+          "roles": [
+            "R_AUD",
+            "R_OP"
+          ],
+          "once": {}
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "worlds": {
+              "<empty>": false
+            },
+            "verified": false
+          },
+          "Combo(role{R_AUD,R_OP})": {
+            "combo": {
+              "scopes": [],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "ctx": {},
+            "verified": false
+          }
+        },
+        "verified_minimal": [],
+        "blocked_candidates": [
+          {
+            "combo": {
+              "scopes": [],
+              "roles": [
+                "R_AUD",
+                "R_OP"
+              ],
+              "once": {}
+            },
+            "ctx": {},
+            "reason": "role-busy",
+            "first_failure_events": 2,
+            "stats": {
+              "popped": 2,
+              "transitions": 2
+            }
+          }
+        ],
+        "universal_verified": false
+      },
+      "enumeration": {
+        "plan_id": "scenario-mutex-deadlock",
+        "scope_atoms": [],
+        "role_atoms": [
+          "R_AUD",
+          "R_OP"
+        ],
+        "once_resources": [],
+        "grid_sizes": [
+          2,
+          2
+        ],
+        "combos_tested": 4,
+        "truncated": false,
+        "minimal_any": [],
+        "minimal_all": [],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "file": "plans\\scenario_recovery_trap.json",
+      "plan_id": "scenario-recovery-trap",
+      "title": "场景 S3：回收作用域陷阱（失败分支不得无条件恢复兄弟分支已消费能力）",
+      "analysis": {
+        "plan_id": "scenario-recovery-trap",
+        "title": "场景 S3：回收作用域陷阱（失败分支不得无条件恢复兄弟分支已消费能力）",
+        "worlds": [
+          {}
+        ],
+        "unreachable_arms": [],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[par0,par1]",
+            "ctx": {},
+            "decisions": [
+              {
+                "par_nid": "root",
+                "branch_index": 0
+              },
+              {
+                "par_nid": "root",
+                "branch_index": 1
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "lock",
+                  "f"
+                ]
+              ],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [
+              [
+                "lock",
+                "f"
+              ]
+            ],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [
+              [
+                "lock",
+                "f"
+              ]
+            ],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "lock",
+              "f"
+            ]
+          ],
+          "roles": [],
+          "once": {
+            "q": 2
+          }
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [
+                [
+                  "lock",
+                  "f"
+                ]
+              ],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            },
+            "worlds": {
+              "<empty>": true
+            },
+            "verified": true
+          },
+          "Combo(scope{lock:f} once{q=2})": {
+            "combo": {
+              "scopes": [
+                [
+                  "lock",
+                  "f"
+                ]
+              ],
+              "roles": [],
+              "once": {
+                "q": 2
+              }
+            },
+            "ctx": {},
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [
+              [
+                "lock",
+                "f"
+              ]
+            ],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "scenario-recovery-trap",
+        "scope_atoms": [
+          [
+            "lock",
+            "f"
+          ]
+        ],
+        "role_atoms": [],
+        "once_resources": [
+          "q"
+        ],
+        "grid_sizes": [
+          2,
+          3
+        ],
+        "combos_tested": 6,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [
+              [
+                "lock",
+                "f"
+              ]
+            ],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [
+              [
+                "lock",
+                "f"
+              ]
+            ],
+            "roles": [],
+            "once": {
+              "q": 2
+            }
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    },
+    {
+      "file": "plans\\scenario_unreachable.json",
+      "plan_id": "scenario-unreachable",
+      "title": "场景 S4：条件路径不可达（静态上下文矛盾）",
+      "analysis": {
+        "plan_id": "scenario-unreachable",
+        "title": "场景 S4：条件路径不可达（静态上下文矛盾）",
+        "worlds": [
+          {
+            "tier": "silver"
+          }
+        ],
+        "unreachable_arms": [
+          {
+            "cond_nid": "root.seq[1]",
+            "arm": "then",
+            "predicate": {
+              "eq": [
+                "tier",
+                "gold"
+              ]
+            },
+            "reason": "guard unsatisfiable for all context values"
+          }
+        ],
+        "paths": [
+          {
+            "pid": 0,
+            "label": "path-00[seq[1]=else]",
+            "ctx": {
+              "tier": "silver"
+            },
+            "decisions": [
+              {
+                "cond_nid": "root.seq[1]",
+                "arm": "else",
+                "predicate": {
+                  "eq": [
+                    "tier",
+                    "gold"
+                  ]
+                },
+                "ctx_after": {
+                  "tier": [
+                    "silver"
+                  ]
+                }
+              }
+            ],
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "silver"
+                ],
+                [
+                  "maint",
+                  "silver"
+                ]
+              ],
+              "roles": [],
+              "once": {}
+            }
+          }
+        ],
+        "path_combos": [
+          {
+            "scopes": [
+              [
+                "close",
+                "silver"
+              ],
+              [
+                "maint",
+                "silver"
+              ]
+            ],
+            "roles": [],
+            "once": {}
+          }
+        ],
+        "minimal_path_combos": [
+          {
+            "scopes": [
+              [
+                "close",
+                "silver"
+              ],
+              [
+                "maint",
+                "silver"
+              ]
+            ],
+            "roles": [],
+            "once": {}
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "close",
+              "silver"
+            ],
+            [
+              "maint",
+              "silver"
+            ]
+          ],
+          "roles": [],
+          "once": {}
+        },
+        "verification": {
+          "universal": {
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "silver"
+                ],
+                [
+                  "maint",
+                  "silver"
+                ]
+              ],
+              "roles": [],
+              "once": {}
+            },
+            "worlds": {
+              "tier=silver": true
+            },
+            "verified": true
+          },
+          "Combo(scope{close:silver,maint:silver})": {
+            "combo": {
+              "scopes": [
+                [
+                  "close",
+                  "silver"
+                ],
+                [
+                  "maint",
+                  "silver"
+                ]
+              ],
+              "roles": [],
+              "once": {}
+            },
+            "ctx": {
+              "tier": "silver"
+            },
+            "verified": true
+          }
+        },
+        "verified_minimal": [
+          {
+            "scopes": [
+              [
+                "close",
+                "silver"
+              ],
+              [
+                "maint",
+                "silver"
+              ]
+            ],
+            "roles": [],
+            "once": {}
+          }
+        ],
+        "blocked_candidates": [],
+        "universal_verified": true
+      },
+      "enumeration": {
+        "plan_id": "scenario-unreachable",
+        "scope_atoms": [
+          [
+            "audit",
+            "gold"
+          ],
+          [
+            "close",
+            "silver"
+          ],
+          [
+            "maint",
+            "silver"
+          ]
+        ],
+        "role_atoms": [
+          "R_GOLD"
+        ],
+        "once_resources": [
+          "gold-token"
+        ],
+        "grid_sizes": [
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "combos_tested": 64,
+        "truncated": false,
+        "minimal_any": [
+          {
+            "scopes": [
+              [
+                "close",
+                "silver"
+              ],
+              [
+                "maint",
+                "silver"
+              ]
+            ],
+            "roles": [],
+            "once": {}
+          }
+        ],
+        "minimal_all": [
+          {
+            "scopes": [
+              [
+                "close",
+                "silver"
+              ],
+              [
+                "maint",
+                "silver"
+              ]
+            ],
+            "roles": [],
+            "once": {}
+          }
+        ],
+        "matches_analyzer_any": true,
+        "matches_analyzer_all": true,
+        "mismatches": [],
+        "cap_hits": 0
+      },
+      "mismatches": []
+    }
+  ],
+  "traces": [
+    {
+      "trace_id": "fixture-reference__budget-x1-double-consume",
+      "kind": "shortest-failure",
+      "summary": "reference: 两条并发 track 都消费单次资源 x，声明 budget.x=1；最短不足路径为两次消费中的第二次被拒（once-exhausted）。",
+      "file": "traces/fixture-reference__budget-x1-double-consume.json",
+      "length_actions": 2,
+      "expected_status": "failed",
+      "expected_reason": "once-exhausted",
+      "replay": {
+        "trace_id": "fixture-reference__budget-x1-double-consume",
+        "ok": true,
+        "status": "failed",
+        "reason": "once-exhausted",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "fixture-boundary__budget-x1-y1-success",
+      "kind": "success",
+      "summary": "boundary: open x 与 use y 是两项独立单次资源，budget {x:1,y:1} 恰好覆盖；存在成功交错。",
+      "file": "traces/fixture-boundary__budget-x1-y1-success.json",
+      "length_actions": 2,
+      "expected_status": "completed",
+      "expected_reason": null,
+      "replay": {
+        "trace_id": "fixture-boundary__budget-x1-y1-success",
+        "ok": true,
+        "status": "completed",
+        "reason": null,
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "main-declared__full-world-success",
+      "kind": "success",
+      "summary": "主计划在声明的通用最小组合下、mode=full 世界存在无故障成功交错（并行分支的同资源 win 各消费一次，共需 2）。",
+      "file": "traces/main-declared__full-world-success.json",
+      "length_actions": 13,
+      "expected_status": "completed",
+      "expected_reason": null,
+      "replay": {
+        "trace_id": "main-declared__full-world-success",
+        "ok": true,
+        "status": "completed",
+        "reason": null,
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "main-win1__concurrent-double-consume",
+      "kind": "shortest-failure",
+      "summary": "把声明的单次资源 win 从 2 砍到 1：两个并发分支各需消费一次，BFS 最短不足路径在第二个 win 消费处 once-exhausted。",
+      "file": "traces/main-win1__concurrent-double-consume.json",
+      "length_actions": 6,
+      "expected_status": "failed",
+      "expected_reason": "once-exhausted",
+      "replay": {
+        "trace_id": "main-win1__concurrent-double-consume",
+        "ok": true,
+        "status": "failed",
+        "reason": "once-exhausted",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "main-empty__missing-scope",
+      "kind": "shortest-failure",
+      "summary": "空组合下第一个动作 A01(open x) 即因缺少参数化范围 (open,x) 被拒；最短不足路径长度 1。",
+      "file": "traces/main-empty__missing-scope.json",
+      "length_actions": 1,
+      "expected_status": "failed",
+      "expected_reason": "missing-scope",
+      "replay": {
+        "trace_id": "main-empty__missing-scope",
+        "ok": true,
+        "status": "failed",
+        "reason": "missing-scope",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "incomparable__fast-combo-under-full-world",
+      "kind": "shortest-failure",
+      "summary": "fast 臂的最小组合 {once:big} 与 full 臂的最小组合 {scope/role...} 互不包含；只授予 fast 组合时，full 世界在首个 full 臂动作处不足。",
+      "file": "traces/incomparable__fast-combo-under-full-world.json",
+      "length_actions": 1,
+      "expected_status": "failed",
+      "expected_reason": "missing-scope",
+      "replay": {
+        "trace_id": "incomparable__fast-combo-under-full-world",
+        "ok": true,
+        "status": "failed",
+        "reason": "missing-scope",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "recovery-trap__nominal-shortest",
+      "kind": "shortest-failure",
+      "summary": "回收陷阱计划在 {q:1} 下的标称（全动作）最短不足路径：两个并发消费者竞争同一个单次令牌。",
+      "file": "traces/recovery-trap__nominal-shortest.json",
+      "length_actions": 2,
+      "expected_status": "failed",
+      "expected_reason": "once-exhausted",
+      "replay": {
+        "trace_id": "recovery-trap__nominal-shortest",
+        "ok": true,
+        "status": "failed",
+        "reason": "once-exhausted",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "recovery-trap__scoped-restore-noop-witness",
+      "kind": "witness",
+      "summary": "S 分支先消费 q，F 分支消费 q 被拒后进入回收；F 自己的作用域没有任何已消费 q，作用域回收归还 0 —— 失败分支不能恢复成功兄弟分支已消费的令牌。",
+      "file": "traces/recovery-trap__scoped-restore-noop-witness.json",
+      "length_actions": 3,
+      "expected_status": "witness",
+      "expected_reason": null,
+      "replay": {
+        "trace_id": "recovery-trap__scoped-restore-noop-witness",
+        "ok": true,
+        "status": "stalled",
+        "reason": null,
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "recovery-trap__own-scope-refund-witness",
+      "kind": "witness",
+      "summary": "F 分支自己先成功消费 q，随后 F2 因缺少 lock:f 范围失败；回收只归还 F 作用域内的 1 个 q，兄弟 S 的消费池不受影响。",
+      "file": "traces/recovery-trap__own-scope-refund-witness.json",
+      "length_actions": 3,
+      "expected_status": "witness",
+      "expected_reason": null,
+      "replay": {
+        "trace_id": "recovery-trap__own-scope-refund-witness",
+        "ok": true,
+        "status": "stalled",
+        "reason": null,
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "unreachable-cond__empty-combo-shortest",
+      "kind": "shortest-failure",
+      "summary": "tier 固定 silver，tier==gold 条件臂不可达（其重型组合被分析器剪除）；空组合在可达的 silver 首动作处即不足。",
+      "file": "traces/unreachable-cond__empty-combo-shortest.json",
+      "length_actions": 1,
+      "expected_status": "failed",
+      "expected_reason": "missing-scope",
+      "replay": {
+        "trace_id": "unreachable-cond__empty-combo-shortest",
+        "ok": true,
+        "status": "failed",
+        "reason": "missing-scope",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "mutex__missing-role-shortest",
+      "kind": "shortest-failure",
+      "summary": "互斥角色场景：两个并行分支分别使用 R_OP 与 R_AUD（同组互斥），缺少 R_OP 凭据时最短不足路径在 R_OP 动作处 missing-role。",
+      "file": "traces/mutex__missing-role-shortest.json",
+      "length_actions": 1,
+      "expected_status": "failed",
+      "expected_reason": "missing-role",
+      "replay": {
+        "trace_id": "mutex__missing-role-shortest",
+        "ok": true,
+        "status": "failed",
+        "reason": "missing-role",
+        "mismatches": [],
+        "error": null
+      }
+    },
+    {
+      "trace_id": "mutex-deadlock__role-conflict-path",
+      "kind": "shortest-failure",
+      "summary": "外层显式持有 R_OP 跨越并行片段，两个分支的角色动作必然 role-busy/role-mutex；即使授予全部能力也无解——这是计划结构缺陷，不是组合不足。",
+      "file": "traces/mutex-deadlock__role-conflict-path.json",
+      "length_actions": 2,
+      "expected_status": "failed",
+      "expected_reason": "role-busy",
+      "replay": {
+        "trace_id": "mutex-deadlock__role-conflict-path",
+        "ok": true,
+        "status": "failed",
+        "reason": "role-busy",
+        "mismatches": [],
+        "error": null
+      }
+    }
+  ],
+  "scale": {
+    "experiment": "segment-reuse-space-growth",
+    "segment": {
+      "seq": [
+        {
+          "do": "SEG_OPEN"
+        },
+        {
+          "do": "SEG_ROLE"
+        }
+      ]
+    },
+    "k_max": 8,
+    "enum_k_max": 4,
+    "rows": [
+      {
+        "k": 1,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 2,
+        "distinct_scope_atoms": 2,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 1
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 1
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.35,
+        "machine_space": {
+          "configs": 3,
+          "transitions": 2,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 16,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "truncated": false,
+          "enum_ms": 0.6,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 1
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 2,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 4,
+        "distinct_scope_atoms": 4,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 2
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.3,
+        "machine_space": {
+          "configs": 5,
+          "transitions": 4,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 96,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "truncated": false,
+          "enum_ms": 3.19,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 2
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 3,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 6,
+        "distinct_scope_atoms": 6,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 3
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 3
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.38,
+        "machine_space": {
+          "configs": 7,
+          "transitions": 6,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 512,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "truncated": false,
+          "enum_ms": 18.49,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segopen",
+                  "obj02"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj02"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 3
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 4,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 8,
+        "distinct_scope_atoms": 8,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 4
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 4
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.48,
+        "machine_space": {
+          "configs": 9,
+          "transitions": 8,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 2560,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            5
+          ],
+          "truncated": false,
+          "enum_ms": 100.02,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segopen",
+                  "obj02"
+                ],
+                [
+                  "segopen",
+                  "obj03"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj02"
+                ],
+                [
+                  "segrole",
+                  "obj03"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 4
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 5,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 10,
+        "distinct_scope_atoms": 10,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 5
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 5
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.55,
+        "machine_space": {
+          "configs": 11,
+          "transitions": 10,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 6,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 12,
+        "distinct_scope_atoms": 12,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 6
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 6
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.63,
+        "machine_space": {
+          "configs": 13,
+          "transitions": 12,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 7,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 14,
+        "distinct_scope_atoms": 14,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segopen",
+                "obj06"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj06"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 7
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segopen",
+              "obj06"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj06"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 7
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.74,
+        "machine_space": {
+          "configs": 15,
+          "transitions": 14,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 8,
+        "mode": "each",
+        "plan_nodes": 4,
+        "action_occurrences": 16,
+        "distinct_scope_atoms": 16,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segopen",
+                "obj06"
+              ],
+              [
+                "segopen",
+                "obj07"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj06"
+              ],
+              [
+                "segrole",
+                "obj07"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 8
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segopen",
+              "obj06"
+            ],
+            [
+              "segopen",
+              "obj07"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj06"
+            ],
+            [
+              "segrole",
+              "obj07"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 8
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.91,
+        "machine_space": {
+          "configs": 17,
+          "transitions": 16,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 1,
+        "mode": "par",
+        "plan_nodes": 5,
+        "action_occurrences": 2,
+        "distinct_scope_atoms": 2,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 1
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 1
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.21,
+        "machine_space": {
+          "configs": 3,
+          "transitions": 2,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 16,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "truncated": false,
+          "enum_ms": 0.65,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 1
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 2,
+        "mode": "par",
+        "plan_nodes": 9,
+        "action_occurrences": 4,
+        "distinct_scope_atoms": 4,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 2
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 2
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.43,
+        "machine_space": {
+          "configs": 13,
+          "transitions": 16,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 96,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "truncated": false,
+          "enum_ms": 8.87,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 2
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 3,
+        "mode": "par",
+        "plan_nodes": 13,
+        "action_occurrences": 6,
+        "distinct_scope_atoms": 6,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 3
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 3
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 0.77,
+        "machine_space": {
+          "configs": 55,
+          "transitions": 102,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 512,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "truncated": false,
+          "enum_ms": 100.52,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segopen",
+                  "obj02"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj02"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 3
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 4,
+        "mode": "par",
+        "plan_nodes": 17,
+        "action_occurrences": 8,
+        "distinct_scope_atoms": 8,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 4
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 4
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 1.15,
+        "machine_space": {
+          "configs": 217,
+          "transitions": 544,
+          "cap_hit": 0
+        },
+        "enumeration": {
+          "combos_tested": 2560,
+          "grid_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            5
+          ],
+          "truncated": false,
+          "enum_ms": 1254.74,
+          "minimal_any": [
+            {
+              "scopes": [
+                [
+                  "segopen",
+                  "obj00"
+                ],
+                [
+                  "segopen",
+                  "obj01"
+                ],
+                [
+                  "segopen",
+                  "obj02"
+                ],
+                [
+                  "segopen",
+                  "obj03"
+                ],
+                [
+                  "segrole",
+                  "obj00"
+                ],
+                [
+                  "segrole",
+                  "obj01"
+                ],
+                [
+                  "segrole",
+                  "obj02"
+                ],
+                [
+                  "segrole",
+                  "obj03"
+                ]
+              ],
+              "roles": [
+                "R_SEG"
+              ],
+              "once": {
+                "slot": 4
+              }
+            }
+          ],
+          "matches": true,
+          "mismatches": []
+        }
+      },
+      {
+        "k": 5,
+        "mode": "par",
+        "plan_nodes": 21,
+        "action_occurrences": 10,
+        "distinct_scope_atoms": 10,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 5
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 5
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 1.87,
+        "machine_space": {
+          "configs": 811,
+          "transitions": 2570,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 6,
+        "mode": "par",
+        "plan_nodes": 25,
+        "action_occurrences": 12,
+        "distinct_scope_atoms": 12,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 6
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 6
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 2.46,
+        "machine_space": {
+          "configs": 2917,
+          "transitions": 11184,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 7,
+        "mode": "par",
+        "plan_nodes": 29,
+        "action_occurrences": 14,
+        "distinct_scope_atoms": 14,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segopen",
+                "obj06"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj06"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 7
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segopen",
+              "obj06"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj06"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 7
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 3.22,
+        "machine_space": {
+          "configs": 10207,
+          "transitions": 45934,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      },
+      {
+        "k": 8,
+        "mode": "par",
+        "plan_nodes": 33,
+        "action_occurrences": 16,
+        "distinct_scope_atoms": 16,
+        "symbolic_paths": 1,
+        "minimal_combos": [
+          {
+            "scopes": [
+              [
+                "segopen",
+                "obj00"
+              ],
+              [
+                "segopen",
+                "obj01"
+              ],
+              [
+                "segopen",
+                "obj02"
+              ],
+              [
+                "segopen",
+                "obj03"
+              ],
+              [
+                "segopen",
+                "obj04"
+              ],
+              [
+                "segopen",
+                "obj05"
+              ],
+              [
+                "segopen",
+                "obj06"
+              ],
+              [
+                "segopen",
+                "obj07"
+              ],
+              [
+                "segrole",
+                "obj00"
+              ],
+              [
+                "segrole",
+                "obj01"
+              ],
+              [
+                "segrole",
+                "obj02"
+              ],
+              [
+                "segrole",
+                "obj03"
+              ],
+              [
+                "segrole",
+                "obj04"
+              ],
+              [
+                "segrole",
+                "obj05"
+              ],
+              [
+                "segrole",
+                "obj06"
+              ],
+              [
+                "segrole",
+                "obj07"
+              ]
+            ],
+            "roles": [
+              "R_SEG"
+            ],
+            "once": {
+              "slot": 8
+            }
+          }
+        ],
+        "universal_combo": {
+          "scopes": [
+            [
+              "segopen",
+              "obj00"
+            ],
+            [
+              "segopen",
+              "obj01"
+            ],
+            [
+              "segopen",
+              "obj02"
+            ],
+            [
+              "segopen",
+              "obj03"
+            ],
+            [
+              "segopen",
+              "obj04"
+            ],
+            [
+              "segopen",
+              "obj05"
+            ],
+            [
+              "segopen",
+              "obj06"
+            ],
+            [
+              "segopen",
+              "obj07"
+            ],
+            [
+              "segrole",
+              "obj00"
+            ],
+            [
+              "segrole",
+              "obj01"
+            ],
+            [
+              "segrole",
+              "obj02"
+            ],
+            [
+              "segrole",
+              "obj03"
+            ],
+            [
+              "segrole",
+              "obj04"
+            ],
+            [
+              "segrole",
+              "obj05"
+            ],
+            [
+              "segrole",
+              "obj06"
+            ],
+            [
+              "segrole",
+              "obj07"
+            ]
+          ],
+          "roles": [
+            "R_SEG"
+          ],
+          "once": {
+            "slot": 8
+          }
+        },
+        "universal_verified": true,
+        "analyze_ms": 4.29,
+        "machine_space": {
+          "configs": 34993,
+          "transitions": 180800,
+          "cap_hit": 0
+        },
+        "enumeration": {}
+      }
+    ],
+    "interpretation": "each(顺序复用) 的机器配置空间随 k 近似线性；par(并发复用) 因分支交错呈组合增长。枚举网格 = 2^(2k+1) 个 scope/role 在场组合 × (k+1) 个 slot 计数，随 k 指数膨胀，因此交叉枚举只在小 k 运行。"
+  },
+  "invariants": {
+    "all_traces_replay": true,
+    "crosscheck_mismatches": [],
+    "pipeline_ok": true,
+    "elapsed_s": 22.3
+  },
+  "trace_files_written": [
+    "traces\\fixture-reference__budget-x1-double-consume.json",
+    "traces\\fixture-boundary__budget-x1-y1-success.json",
+    "traces\\main-declared__full-world-success.json",
+    "traces\\main-win1__concurrent-double-consume.json",
+    "traces\\main-empty__missing-scope.json",
+    "traces\\incomparable__fast-combo-under-full-world.json",
+    "traces\\recovery-trap__nominal-shortest.json",
+    "traces\\recovery-trap__scoped-restore-noop-witness.json",
+    "traces\\recovery-trap__own-scope-refund-witness.json",
+    "traces\\unreachable-cond__empty-combo-shortest.json",
+    "traces\\mutex__missing-role-shortest.json",
+    "traces\\mutex-deadlock__role-conflict-path.json"
+  ]
+}

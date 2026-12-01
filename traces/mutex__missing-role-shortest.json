@@ -1,0 +1,129 @@
+{
+  "format": "capcheck-trace/1",
+  "trace_id": "mutex__missing-role-shortest",
+  "kind": "shortest-failure",
+  "summary": "互斥角色场景：两个并行分支分别使用 R_OP 与 R_AUD（同组互斥），缺少 R_OP 凭据时最短不足路径在 R_OP 动作处 missing-role。",
+  "stop_after_goal": false,
+  "plan_id": "scenario-mutex",
+  "plan": {
+    "schema": "capcheck-plan/1",
+    "id": "scenario-mutex",
+    "title": "场景 S5：互斥角色的并行调度（可序列化成功）",
+    "description": "mutex_groups 声明 R_OP 与 R_AUD 互斥。两个并行分支分别使用 R_OP（范围 use:a）与 R_AUD（范围 use:b），角色租约在单个抽象动作内隐式获取/释放；搜索所有交错后存在串行化调度，因此授予两个角色各一个凭据即充分，枚举复核一致。",
+    "mutex_groups": [
+      [
+        "R_OP",
+        "R_AUD"
+      ]
+    ],
+    "initial_ctx": {},
+    "context_domains": {},
+    "actions": {
+      "M_ALPHA": {
+        "title": "alpha 分支：R_OP + 范围 use:a",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "use",
+            "obj": "a"
+          },
+          {
+            "k": "role",
+            "role": "R_OP"
+          }
+        ]
+      },
+      "M_BETA": {
+        "title": "beta 分支：R_AUD + 范围 use:b（与 R_OP 同组互斥）",
+        "requires": [
+          {
+            "k": "scope",
+            "verb": "use",
+            "obj": "b"
+          },
+          {
+            "k": "role",
+            "role": "R_AUD"
+          }
+        ]
+      }
+    },
+    "root": {
+      "par": [
+        {
+          "do": "M_ALPHA"
+        },
+        {
+          "do": "M_BETA"
+        }
+      ]
+    },
+    "declared": {
+      "scopes": [
+        [
+          "use",
+          "a"
+        ],
+        [
+          "use",
+          "b"
+        ]
+      ],
+      "roles": [
+        "R_OP",
+        "R_AUD"
+      ],
+      "once": {}
+    }
+  },
+  "combo": {
+    "scopes": [
+      [
+        "use",
+        "a"
+      ],
+      [
+        "use",
+        "b"
+      ]
+    ],
+    "roles": [
+      "R_AUD"
+    ],
+    "once": {}
+  },
+  "ctx": {},
+  "mode": "nominal",
+  "restore_policy": "scoped",
+  "decisions": [
+    "0/act:M_ALPHA@root#b0"
+  ],
+  "length_actions": 1,
+  "search_stats": {
+    "popped": 1,
+    "transitions": 1
+  },
+  "expected": {
+    "status": "failed",
+    "reason": "missing-role",
+    "events": [
+      {
+        "kind": "action",
+        "aid": "M_ALPHA",
+        "ok": false,
+        "reason": "missing-role",
+        "consumed": {},
+        "restored": {},
+        "acquired": [],
+        "released": []
+      }
+    ],
+    "final_state": {
+      "tokens": {},
+      "held_roles": {},
+      "ctx": {},
+      "refundable_pools": []
+    }
+  },
+  "replay": "python -m capcheck.cli replay <this-file>"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "capcheck-plan/1",
+  "id": "scenario-concurrent-once",
+  "title": "场景 S2：一次性能力在两个并发分支被重复消费",
+  "description": "两个并行分支各执行一个需要同一单次资源 q 的抽象动作。q 是单次令牌：授予 1 个时，无论何种交错，第二个消费必然 once-exhausted；最小充分组合是 q=2。对应 fixture.json 的 reference 用例的最小内核。",
+  "mutex_groups": [],
+  "initial_ctx": {},
+  "context_domains": {},
+  "actions": {
+    "T0": {"title": "并发分支 0：消费单次资源 q", "requires": [{"k": "once", "res": "q", "n": 1}]},
+    "T1": {"title": "并发分支 1：重复消费同一单次资源 q", "requires": [{"k": "once", "res": "q", "n": 1}]}
+  },
+  "root": {
+    "par": [
+      {"do": "T0"},
+      {"do": "T1"}
+    ]
+  },
+  "declared": {"once": {"q": 1}}
+}
